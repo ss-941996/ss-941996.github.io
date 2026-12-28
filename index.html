@@ -79,7 +79,7 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.8vw, 4rem); line-height: 1; letter-s
 .arrow { font-weight: 700; }
 .dashboard { width: min(270px, 90%); padding: 12px; border: 1px solid #c89cbd; background: #fff7fd; border-radius: 9px; box-shadow: 6px 6px 0 #dcafcf; }
 .dash-title { display: flex; justify-content: space-between; border-bottom: 1px solid #edd5e7; padding-bottom: 7px; margin-bottom: 7px; font: 700 .72rem var(--mono); }
-.dash-row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 9px; min-height: 21px; font: 600 .67rem var(--mono); }
+.dash-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 9px; min-height: 21px; font: 600 .67rem var(--mono); }
 .bar { height: 6px; border-radius: 4px; background: #a159a0; }
 .bar.medium { width: 66%; background: #bb78b4; }
 .bar.short { width: 40%; background: #dbaad2; }
@@ -216,23 +216,41 @@ details[open] .details-toggle::after { content: " −"; }
         <article class="card" data-project="dealer-followup-assistant" aria-labelledby="title-dealer-followup-assistant">
 <details><summary>
           <div class="visual dealer">
-  <div class="dashboard" role="img" aria-label="Illustration of the dealer follow-up queue">
+  <div class="dashboard" role="img" aria-label="Illustration of the three Dealer Profit Review views">
     <div aria-hidden="true">
-      <div class="dash-title"><span>FOLLOW-UP QUEUE</span><span>↗</span></div>
-      <div class="dash-row"><span>Order cadence</span><span class="bar"></span></div>
-      <div class="dash-row"><span>Order evidence</span><span class="bar medium"></span></div>
-      <div class="dash-row"><span>Sales review</span><span class="bar short"></span></div>
+      <div class="dash-title"><span>DEALER PROFIT REVIEW</span></div>
+      <div class="dash-row"><span>Dealer Trends</span><span class="bar"></span></div>
+      <div class="dash-row"><span>Gross Profit Review</span><span class="bar medium"></span></div>
+      <div class="dash-row"><span>Dealer Library</span><span class="bar short"></span></div>
     </div>
   </div>
 </div>
           <div class="card-body">
-            <p class="card-label">Sales analytics</p>
-            <span class="card-title" id="title-dealer-followup-assistant">Dealership Assistant</span>
-            <p class="desc">Finds dealers who have missed their usual reorder window, shows order evidence across currencies and territories, and drafts follow-ups for sales review.</p>
+            <p class="card-label">Finance analytics</p>
+            <span class="card-title" id="title-dealer-followup-assistant">Dealer Profit Review</span>
+            <p class="desc">A finance dashboard that compares dealer gross profit across reporting periods, traces changes back to recorded orders, and drafts commentary for human review.</p>
             <ul class="tags" aria-label="Technologies and methods"><li>SQL</li><li>SQLite</li><li>FastAPI</li><li>React</li></ul>
 <span class="details-toggle"><span class="when-closed">Project details</span><span class="when-open">Close details</span></span></div></summary>
-<div class="case-study"><h4>Overview</h4><p>The queue uses AdventureWorks order history to flag missed reorder windows. It checks the same dealer across all currencies and territories, and looks for possible account changes using shared contact details. Sales can review the evidence, edit an AI-drafted summary, and record a follow-up outcome.</p><figure><h4>Workflow</h4><ol class="workflow"><li><span>AdventureWorks dealer and order history</span></li><li><span>Identify missed reorder windows</span></li><li><span>Recent orders: still active</span><span>Shared contact: verify possible account change</span><span>No new orders or match: prioritize follow-up</span></li><li><span>Draft a summary from the evidence</span></li><li><span>Sales manager reviews and records outcome</span></li></ol><figcaption>Decision branches adapted from the README.</figcaption></figure><a class="text-link" href="https://github.com/ss-941996/dealer-followup-assistant/blob/main/README.md">Read the README</a><div class="screenshots" aria-label="Dealership Assistant screenshots" hidden></div><div class="local-editor" hidden><label for="images-dealer-followup-assistant">Add screenshots</label><input type="file" id="images-dealer-followup-assistant" accept="image/png,image/jpeg,image/webp,image/gif" multiple><p role="status" hidden></p></div></div></details>
-<div class="project-links"><a class="text-link" href="https://github.com/ss-941996/dealer-followup-assistant" aria-label="View Dealership Assistant on GitHub">View on GitHub <span aria-hidden="true">↗</span></a></div></article>
+<div class="case-study">
+  <h4>Overview</h4>
+  <p>Dealer Trends compares gross profit and order counts by month or year within a selected currency. Dealer contributions add up to the total for the selected period, and the Dealer Library gives reviewers access to account details and order history.</p>
+  <p>Gross Profit Review shows the orders behind the figures. Reviewers can write their own commentary, use a template, or generate an OpenAI draft when configured. They then edit and approve the text before copying it. The demo uses a read-only AdventureWorksDW2022 sample snapshot.</p>
+  <figure>
+    <h4>Workflow</h4>
+    <ol class="workflow">
+      <li><span>Compare gross profit and dealer contributions in one currency</span></li>
+      <li><span>Select a dealer in Trends or the Dealer Library</span></li>
+      <li><span>Review period figures and supporting orders</span></li>
+      <li><span>Draft or write commentary</span></li>
+      <li><span>Edit, approve, and copy</span></li>
+    </ol>
+    <figcaption>Finance review workflow summarized from the README.</figcaption>
+  </figure>
+  <a class="text-link" href="https://github.com/ss-941996/dealer-followup-assistant/blob/main/README.md">Read the README</a>
+  <div class="screenshots" aria-label="Dealer Profit Review screenshots" hidden></div>
+  <div class="local-editor" hidden><label for="images-dealer-followup-assistant">Add screenshots</label><input type="file" id="images-dealer-followup-assistant" accept="image/png,image/jpeg,image/webp,image/gif" multiple><p role="status" hidden></p></div>
+</div></details>
+<div class="project-links"><a class="text-link" href="https://github.com/ss-941996/dealer-followup-assistant" aria-label="View Dealer Profit Review on GitHub">View on GitHub <span aria-hidden="true">↗</span></a></div></article>
       </div>
     </section>
     <section class="tier" data-tier="applied" aria-labelledby="applied-heading">
